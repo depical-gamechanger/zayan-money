@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ZayanMoneyDatabase version="1.0">
+  <Settings currency="PKR" theme="dark" />
+  <Transactions />
+  <Budgets />
+  <SavingsGoals />
+</ZayanMoneyDatabase>
