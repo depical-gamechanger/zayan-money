@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAYAN MONEY — Smart Money Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">ZM</div>
+        <div>
+          <div class="brand-title">ZAYAN MONEY</div>
+          <div class="brand-sub">Smart Finance OS</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-page="dashboard"><span>📊</span> Dashboard</button>
+        <button class="nav-item" data-page="transactions"><span>🧾</span> Transactions</button>
+        <button class="nav-item" data-page="income"><span>💰</span> Income</button>
+        <button class="nav-item" data-page="expenses"><span>💸</span> Expenses</button>
+        <button class="nav-item" data-page="budgets"><span>🎯</span> Budgets</button>
+        <button class="nav-item" data-page="savings"><span>🏦</span> Savings Goals</button>
+        <button class="nav-item" data-page="analytics"><span>📈</span> Analytics</button>
+        <button class="nav-item" data-page="settings"><span>⚙️</span> Settings</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item admin-nav" data-page="admin"><span>🔐</span> Admin Panel</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn btn-ghost w-full">🌓 Toggle Theme</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="btn btn-icon mobile-only">☰</button>
+          <h1 id="pageTitle" class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <select id="currencySelect" class="input select-sm" title="Select Currency">
+            <option value="PKR" selected>PKR (Rs.)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED (د.إ)</option>
+            <option value="SAR">SAR (﷼)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+          <button id="quickAddBtn" class="btn btn-primary">+ Quick Add</button>
+        </div>
+      </header>
+
+      <div id="alertBanner" class="alert-banner hidden"></div>
+
+      <main id="pageContainer" class="page-container"></main>
+    </div>
+  </div>
+
+  <!-- Floating Add Button -->
+  <button id="fabAdd" class="fab" title="Quick Add Transaction">+</button>
+
+  <!-- Quick Transaction Modal -->
+  <div id="txModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h2 id="txModalTitle">Add Transaction</h2>
+        <button class="btn btn-icon" id="closeTxModal">✕</button>
+      </div>
+      <form id="txForm" class="form-grid">
+        <input type="hidden" id="txId" />
+        <div class="form-group">
+          <label>Type</label>
+          <select id="txType" class="input" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Amount</label>
+          <input type="number" id="txAmount" class="input" step="0.01" min="1" placeholder="e.g. 2500" required />
+        </div>
+        <div class="form-group">
+          <label id="txCatLabel">Category</label>
+          <select id="txCategory" class="input" required></select>
+        </div>
+        <div class="form-group" id="paymentMethodGroup">
+          <label>Payment Method</label>
+          <select id="txMethod" class="input">
+            <option value="Cash">Cash</option>
+            <option value="Bank">Bank</option>
+            <option value="Card">Card</option>
+            <option value="Wallet">Wallet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="txDate" class="input" required />
+        </div>
+        <div class="form-group full">
+          <label>Description / Notes</label>
+          <input type="text" id="txNote" class="input" placeholder="Optional note or description..." />
+        </div>
+        <div class="modal-actions full">
+          <button type="button" class="btn btn-ghost" id="cancelTxModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "appName": "ZAYAN MONEY",
+  "version": "1.0.0",
+  "defaultCurrency": "PKR",
+  "adminPasswordHint": "zayan ke paisa save",
+  "storageKeys": {
+    "transactions": "zayan_money_tx",
+    "budgets": "zayan_money_budgets",
+    "goals": "zayan_money_goals",
+    "settings": "zayan_money_settings"
+  }
+}
